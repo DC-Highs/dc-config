@@ -1938,10 +1938,10 @@ export interface News {
     "2":    The2
     "3":    The3
     "4":    The4
-    "5":    The4
-    "6":    The10
-    "7":    The4
-    "8":    The10
+    "5":    The10
+    "6":    The4
+    "7":    The10
+    "8":    The4
     "9":    The4
     "10":   The10
     canvas: Canva[]
@@ -1975,12 +1975,12 @@ export interface The0_HudButton {
 }
 
 export interface The0_Slide {
-    content_localized_key?:     string
+    content_localized_key:      string
     custom_title_localized_key: string
     forceClose?:                boolean
     header_localized_key:       string
     image_url:                  string
-    multiple_buttons?:          MultipleButton[]
+    multiple_buttons:           MultipleButton[]
     times_to_show:              number
     type:                       SlideType
 }
@@ -1995,7 +1995,7 @@ export interface MultipleButton {
     normalizedPosition: NormalizedPosition
     size:               SizeClass
     style:              Style
-    linkItemId?:        number
+    linkItemId?:        number | string
     spineAsset?:        SpineAsset
 }
 
