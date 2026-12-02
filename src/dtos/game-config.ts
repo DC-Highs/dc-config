@@ -1318,7 +1318,7 @@ export interface Encounter {
     fight_background_id:     FightBackgroundID
 }
 
-export type FightBackgroundID = "bg_battle_background_gi_treasurehunt" | "bg_battle_background_hr_medievalholidays" | "bg_battle_background_mr_108_mythical_gelbarrier" | "bg_battle_background_hr_clashofthenorth" | "bg_battle_background_mr_109_mythical_porpoise" | "bg_battle_background_mr_110_mythical_imperviousdiamond" | "bg_battle_background_hr_halloween26" | "bg_battle_background_hr_hollow_winter" | "bg_battle_background_mi_mystery_in_paradise" | "bg_battle_background_mi_dragonmysteries" | "bg_battle_background_mi_fall_from_grace" | "bg_battle_background_mi_norsegods" | "bg_battle_background_mi_halloween25"
+export type FightBackgroundID = "bg_battle_background_gi_treasurehunt" | "bg_battle_background_hr_medievalholidays" | "bg_battle_background_mr_108_mythical_gelbarrier" | "bg_battle_background_hr_clashofthenorth" | "bg_battle_background_mr_109_mythical_porpoise" | "bg_battle_background_mr_110_mythical_imperviousdiamond" | "bg_battle_background_hr_halloween26" | "bg_battle_background_hr_hollow_winter" | "bg_battle_background_mr_111_mythical_pterasoul" | "bg_battle_background_mi_mystery_in_paradise" | "bg_battle_background_mi_dragonmysteries" | "bg_battle_background_mi_fall_from_grace" | "bg_battle_background_mi_norsegods" | "bg_battle_background_mi_halloween25"
 
 export interface EnemyElement {
     id:                 number
@@ -1492,8 +1492,9 @@ export interface LimitedReward {
     "album_pack_aces.1"?:        number
     trade_tickets?:              TradeTicket[]
     seeds?:                      Seed[]
-    rarity_seeds?:               RewardRaritySeed[]
     "permanent_gacha.mythical"?: number
+    rarity_seeds?:               RewardRaritySeed[]
+    "permanent_gacha.heroic"?:   number
 }
 
 export interface LapRewardReward {
@@ -1516,6 +1517,7 @@ export interface LapRewardReward {
     "album_pack_aces.5"?:         number
     skin?:                        number
     rarity_seeds?:                RewardRaritySeed[]
+    "permanent_gacha.heroic"?:    number
 }
 
 export type RewardCellType = "medium" | "small" | "big"
@@ -1935,14 +1937,14 @@ export interface MazeIslandReward {
 export interface News {
     "0":    The0
     "1":    The1
-    "2":    The2
+    "2":    The1
     "3":    The3
     "4":    The4
-    "5":    The10
-    "6":    The4
+    "5":    The5
+    "6":    The10
     "7":    The10
-    "8":    The4
-    "9":    The4
+    "8":    The5
+    "9":    The5
     "10":   The10
     canvas: Canva[]
 }
@@ -2039,14 +2041,16 @@ export interface The1_HudButton {
 }
 
 export interface The1_Slide {
+    content_localized_key:      string
     custom_title_localized_key: string
+    header_localized_key:       string
     image_url:                  string
     link:                       string
     link_button_key:            string
     slide_type:                 string
     slide_type_2:               string
     timer:                      string
-    times_to_show:              number
+    times_to_show?:             number
 }
 
 export interface The10 {
@@ -2067,7 +2071,22 @@ export interface The10 {
     start_ts:              string
 }
 
-export interface The2 {
+export interface The3 {
+    active_platforms:      ValueClass
+    allow_island_tutorial: number
+    assets_name:           string
+    direct_to_shop:        number
+    end_ts:                string
+    hud_button:            The0_HudButton
+    id:                    number
+    min_level:             number
+    popup_type:            string
+    show_on_startup:       number
+    slides:                The1_Slide[]
+    start_ts:              string
+}
+
+export interface The4 {
     active_platforms:      ValueClass
     allow_island_tutorial: number
     assets_name:           string
@@ -2086,39 +2105,7 @@ export interface The2 {
     start_ts:              string
 }
 
-export interface The3 {
-    active_platforms:      ValueClass
-    allow_island_tutorial: number
-    assets_name:           string
-    direct_to_shop:        number
-    end_ts:                string
-    filter_category:       null
-    hud_button:            The0_HudButton
-    id:                    number
-    label_text_tid:        null
-    label_title_tid:       null
-    min_level:             number
-    popup_frequency:       string
-    popup_type:            string
-    priority:              null
-    show_on_startup:       number
-    slides:                The3_Slide[]
-    start_ts:              string
-}
-
-export interface The3_Slide {
-    content_localized_key:      string
-    custom_title_localized_key: string
-    header_localized_key:       string
-    image_url:                  string
-    link:                       string
-    link_button_key:            string
-    link_item_id:               number
-    slide_type:                 string
-    slide_type_2:               string
-}
-
-export interface The4 {
+export interface The5 {
     active_platforms:      ValueClass
     allow_island_tutorial: number
     assets_name:           string
@@ -2160,15 +2147,19 @@ export interface CanvaSlide {
 }
 
 export interface Content {
-    action:   ContentAction
-    height:   number
-    rotation: number
-    style:    string
-    text_key: string
-    type:     string
-    width:    number
-    x:        number
-    y:        number
+    height:      number
+    rotation:    number
+    stroke?:     string
+    text_color?: string
+    text_key:    string
+    text_size?:  number
+    timer?:      number
+    type:        string
+    width:       number
+    x:           number
+    y:           number
+    action?:     ContentAction
+    style?:      string
 }
 
 export interface ContentAction {
@@ -3088,8 +3079,8 @@ export interface MultiplierTime {
 }
 
 export interface TreeOfLifePowerupRaritySeed {
-    rarity:                     Rarity
     max_rarity_seeds_per_grade: number[]
+    rarity:                     Rarity
 }
 
 export interface Visual {
