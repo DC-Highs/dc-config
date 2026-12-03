@@ -512,7 +512,7 @@ export interface ChestsReward {
 }
 
 export interface FluffyReward {
-    resource?:          CostsElement
+    resource?:          { [key: string]: number }
     buildings?:         number[]
     eggs?:              number[]
     seeds?:             Seed[]
@@ -526,35 +526,6 @@ export interface BattlegroundKey {
     battleground_id: number
     key_id:          number
     amount:          number
-}
-
-export interface CostsElement {
-    g?:         number
-    f?:         number
-    c?:         number
-    ep?:        number
-    x?:         number
-    el_token?:  number
-    pu_token?:  number
-    l_token?:   number
-    li_token?:  number
-    f_token?:   number
-    e_token?:   number
-    i_token?:   number
-    p_token?:   number
-    wr_token?:  number
-    w_token?:   number
-    d_token?:   number
-    m_token?:   number
-    pr_token?:  number
-    kg_token?:  number
-    wd_token?:  number
-    n_token?:   number
-    oph_token?: number
-    chest?:     number
-    egg?:       number
-    seeds?:     Seed[]
-    en_runner?: number
 }
 
 export interface Collectibles {
@@ -914,33 +885,23 @@ export interface MatchReward {
     b?:                           number[] | number
     moves?:                       number
     g?:                           number
-    "rank_up_coin.heroic"?:       number
-    n_token?:                     number
+    "pet_food_pack.s"?:           number
     "album_pack.m"?:              number
-    pu_token?:                    number
     "album_pack.l"?:              number
-    li_token?:                    number
+    "pet_food_pack.m"?:           number
     "album_pack.xl"?:             number
+    n_token?:                     number
+    pr_token?:                    number
+    el_token?:                    number
     "album_pack_aces.1"?:         number
     "album_pack_aces.3"?:         number
     "album_pack.s"?:              number
     "album_pack_aces.2"?:         number
     "album_pack_aces.4"?:         number
-    d_token?:                     number
-    wd_token?:                    number
-    l_token?:                     number
-    f_token?:                     number
-    w_token?:                     number
-    "album_pack_aces.generic"?:   number
-    "pet_food_pack.s"?:           number
-    "pet_food_pack.m"?:           number
-    p_token?:                     number
-    pr_token?:                    number
-    gacha_event_tickets?:         number
-    i_token?:                     number
-    el_token?:                    number
     "permanent_gacha.legendary"?: number
-    "gacha_apex.20261109"?:       number
+    gacha_event_tickets?:         number
+    d_token?:                     number
+    i_token?:                     number
 }
 
 export interface DragonTournamentsReward {
@@ -956,41 +917,31 @@ export interface IndigoReward {
     ep?:                          number
     f?:                           number
     c?:                           number
-    n_token?:                     number
-    rarity_seeds?:                RewardRaritySeed[]
-    pu_token?:                    number
     moves?:                       number
-    li_token?:                    number
-    "rank_up_coin.heroic"?:       number
     seeds?:                       Seed[]
+    rarity_seeds?:                RewardRaritySeed[]
     skin?:                        number
     "rank_up_coin.mythical"?:     number
-    "album_pack.s"?:              number
-    "album_pack.m"?:              number
-    "album_pack.xl"?:             number
-    "album_pack.l"?:              number
+    en_runner?:                   number
     trade_tickets?:               TradeTicket[]
-    "album_pack_aces.4"?:         number
-    "album_pack_aces.2"?:         number
+    "pet_food_pack.s"?:           number
+    "album_pack.m"?:              number
+    "album_pack.l"?:              number
+    "pet_food_pack.m"?:           number
+    b?:                           number[]
+    "album_pack.xl"?:             number
+    n_token?:                     number
+    pr_token?:                    number
+    el_token?:                    number
     "album_pack_aces.1"?:         number
     "album_pack_aces.3"?:         number
-    en_runner?:                   number
-    d_token?:                     number
-    b?:                           number[]
-    wd_token?:                    number
-    l_token?:                     number
-    f_token?:                     number
-    w_token?:                     number
-    "album_pack_aces.generic"?:   number
-    "pet_food_pack.s"?:           number
-    "pet_food_pack.m"?:           number
-    p_token?:                     number
-    pr_token?:                    number
+    "album_pack.s"?:              number
+    "album_pack_aces.2"?:         number
+    "album_pack_aces.4"?:         number
+    "permanent_gacha.legendary"?: number
     gacha_event_tickets?:         number
     i_token?:                     number
-    el_token?:                    number
-    "permanent_gacha.legendary"?: number
-    "gacha_apex.20261109"?:       number
+    d_token?:                     number
 }
 
 export interface Tournament {
@@ -1318,7 +1269,7 @@ export interface Encounter {
     fight_background_id:     FightBackgroundID
 }
 
-export type FightBackgroundID = "bg_battle_background_gi_treasurehunt" | "bg_battle_background_hr_medievalholidays" | "bg_battle_background_mr_108_mythical_gelbarrier" | "bg_battle_background_hr_clashofthenorth" | "bg_battle_background_mr_109_mythical_porpoise" | "bg_battle_background_mr_110_mythical_imperviousdiamond" | "bg_battle_background_hr_halloween26" | "bg_battle_background_hr_hollow_winter" | "bg_battle_background_mr_111_mythical_pterasoul" | "bg_battle_background_mi_mystery_in_paradise" | "bg_battle_background_mi_dragonmysteries" | "bg_battle_background_mi_fall_from_grace" | "bg_battle_background_mi_norsegods" | "bg_battle_background_mi_halloween25"
+export type FightBackgroundID = "bg_battle_background_gi_treasurehunt" | "bg_battle_background_mr_110_mythical_imperviousdiamond" | "bg_battle_background_hr_halloween26" | "bg_battle_background_hr_hollow_winter" | "bg_battle_background_mr_111_mythical_pterasoul" | "bg_battle_background_mi_mystery_in_paradise" | "bg_battle_background_mi_dragonmysteries" | "bg_battle_background_mi_fall_from_grace" | "bg_battle_background_mi_norsegods" | "bg_battle_background_mi_halloween25" | "bg_battle_background_mi_christmas"
 
 export interface EnemyElement {
     id:                 number
@@ -1488,23 +1439,23 @@ export interface LapRewardValue {
 }
 
 export interface LimitedReward {
-    chest?:                      number
-    "album_pack_aces.1"?:        number
-    trade_tickets?:              TradeTicket[]
-    seeds?:                      Seed[]
-    "permanent_gacha.mythical"?: number
-    rarity_seeds?:               RewardRaritySeed[]
-    "permanent_gacha.heroic"?:   number
+    chest?:                       number
+    "album_pack_aces.1"?:         number
+    trade_tickets?:               TradeTicket[]
+    "permanent_gacha.legendary"?: number
+    seeds?:                       Seed[]
+    "permanent_gacha.mythical"?:  number
+    rarity_seeds?:                RewardRaritySeed[]
+    "permanent_gacha.heroic"?:    number
 }
 
 export interface LapRewardReward {
-    "pet_food_pack.m"?:           number
     "rank_up_coin.mythical"?:     number
+    "pet_food_pack.m"?:           number
     chest?:                       number
     b?:                           number[]
-    "album_pack.l"?:              number
     "album_pack_aces.1"?:         number
-    "pet_food_pack.l"?:           number
+    "album_pack.l"?:              number
     "album_pack_aces.2"?:         number
     "permanent_gacha.legendary"?: number
     "album_pack.xl"?:             number
@@ -1520,7 +1471,7 @@ export interface LapRewardReward {
     "permanent_gacha.heroic"?:    number
 }
 
-export type RewardCellType = "medium" | "small" | "big"
+export type RewardCellType = "small" | "medium" | "big"
 
 export interface Lap {
     id:    number
@@ -1598,7 +1549,7 @@ export interface Item {
     element_type?:                 ElementType
     xp:                            number
     min_level?:                    number
-    costs:                         unknown[] | CostsElement
+    costs:                         unknown[] | { [key: string]: number }
     display_order:                 number
     boost_modifier?:               BoostModifierClass | number
     gift_level:                    number
@@ -1859,7 +1810,7 @@ export interface Cloud {
 
 export interface MazeIslandIsland {
     id:                               number
-    tid_name:                         string
+    tid_name:                         PurpleTidName
     name:                             string
     availability:                     TimerIntervalElement
     paths:                            number[]
@@ -1882,8 +1833,12 @@ export interface MazeIslandIsland {
     mobile_building_position:         number[]
     active_platforms:                 ValueClass
     help_view_id:                     number
-    sound_tag:                        string
+    sound_tag:                        FluffySoundTag
 }
+
+export type FluffySoundTag = "FANTASY"
+
+export type PurpleTidName = "tid_mi_generic_name"
 
 export interface MazeIslandNode {
     id:                   number
@@ -1937,15 +1892,12 @@ export interface MazeIslandReward {
 export interface News {
     "0":    The0
     "1":    The1
-    "2":    The1
+    "2":    The2
     "3":    The3
     "4":    The4
-    "5":    The5
-    "6":    The10
-    "7":    The10
-    "8":    The5
-    "9":    The5
-    "10":   The10
+    "5":    The3
+    "6":    The4
+    "7":    The3
     canvas: Canva[]
 }
 
@@ -1984,7 +1936,7 @@ export interface The0_Slide {
     image_url:                  string
     multiple_buttons:           MultipleButton[]
     times_to_show:              number
-    type:                       SlideType
+    type:                       string
 }
 
 export interface MultipleButton {
@@ -2015,11 +1967,9 @@ export interface SizeClass {
     w: number
 }
 
-export type SpineAsset = "" | "pointer_animation_v2"
+export type SpineAsset = "pointer_animation_v2" | ""
 
 export type Style = "YellowLarge" | "BlueLarge" | "Transparent"
-
-export type SlideType = "FullImage"
 
 export interface The1 {
     active_platforms:      ValueClass
@@ -2050,43 +2000,10 @@ export interface The1_Slide {
     slide_type:                 string
     slide_type_2:               string
     timer:                      string
-    times_to_show?:             number
+    times_to_show:              number
 }
 
-export interface The10 {
-    active_platforms:      ValueClass
-    allow_island_tutorial: number
-    assets_name:           string
-    direct_to_shop:        number
-    end_ts:                string
-    filter_category:       null
-    id:                    number
-    label_text_tid:        null
-    label_title_tid:       null
-    min_level:             number
-    popup_type:            string
-    priority:              number | null
-    show_on_startup:       number
-    slides:                The0_Slide[]
-    start_ts:              string
-}
-
-export interface The3 {
-    active_platforms:      ValueClass
-    allow_island_tutorial: number
-    assets_name:           string
-    direct_to_shop:        number
-    end_ts:                string
-    hud_button:            The0_HudButton
-    id:                    number
-    min_level:             number
-    popup_type:            string
-    show_on_startup:       number
-    slides:                The1_Slide[]
-    start_ts:              string
-}
-
-export interface The4 {
+export interface The2 {
     active_platforms:      ValueClass
     allow_island_tutorial: number
     assets_name:           string
@@ -2105,7 +2022,25 @@ export interface The4 {
     start_ts:              string
 }
 
-export interface The5 {
+export interface The3 {
+    active_platforms:      ValueClass
+    allow_island_tutorial: number
+    assets_name:           string
+    direct_to_shop:        number
+    end_ts:                string
+    filter_category:       null
+    id:                    number
+    label_text_tid:        null
+    label_title_tid:       null
+    min_level:             number
+    popup_type:            string
+    priority:              number | null
+    show_on_startup:       number
+    slides:                The0_Slide[]
+    start_ts:              string
+}
+
+export interface The4 {
     active_platforms:      ValueClass
     allow_island_tutorial: number
     assets_name:           string
@@ -2135,7 +2070,7 @@ export interface CanvaSlide {
     header_localized_key?:       string
     image_url?:                  string
     times_to_show?:              number
-    type?:                       SlideType
+    type?:                       string
     multiple_buttons?:           MultipleButton[]
     bg?:                         string
     content?:                    Content[]
@@ -2371,11 +2306,11 @@ export interface RunnerIslandIsland {
     dragon_id:                 number
     dragon_offset:             number[]
     dragon_scale:              number
-    runner_dragon_asset?:      string
-    zip_file:                  ZipFile
+    runner_dragon_asset:       string
+    zip_file:                  string
     help_id:                   number
     run_cost:                  number
-    sound_tag:                 FluffySoundTag
+    sound_tag:                 string
     mission_pool:              number[]
     sections:                  number[]
     building_tooltip_position: number[]
@@ -2383,32 +2318,18 @@ export interface RunnerIslandIsland {
     milestone_rewards:         number[]
 }
 
-export type FluffySoundTag = "AQUATIC"
-
-export type ZipFile = "/mobile/ui/runner_islands/runner-island-mrbeast.zip" | "/mobile/ui/runner_islands/runner-island-test_d.zip" | "/mobile/ui/runner_islands/sea-runner-island_c.zip" | "/mobile/ui/runner_islands/ocean-runner-island_b.zip" | "/mobile/ui/runner_islands/ocean-runner-island.zip"
-
 export interface RunnerIslandLevelChunk {
     id:     number
-    lane_1: Lane[] | string
-    lane_2: Lane[]
-    lane_3: Lane[]
+    lane_1: string
+    lane_2: unknown[]
+    lane_3: unknown[]
     length: number
 }
 
-export interface Lane {
-    reward?:      RewardEnum
-    position:     number
-    jump?:        boolean
-    obstacle_id?: number
-}
-
-export type RewardEnum = "point" | "filler" | "ro" | "token" | "orb" | "main" | "legacy"
-
 export interface LevelReward {
-    id:              number
-    resource_id:     number
-    type:            RewardEnum
-    custom_texture?: string
+    id:          number
+    resource_id: number
+    type:        string
 }
 
 export interface MilestoneReward {
@@ -2459,12 +2380,11 @@ export interface TentacledValue {
 }
 
 export interface RunnerIslandReward {
-    id:                    number
-    reward:                CostsElement[]
-    type_id:               number
-    double_with_video_ad?: boolean
-    premium_rewards?:      number[]
-    new_badge?:            number[]
+    id:                   number
+    reward:               CostElement[]
+    type_id:              number
+    premium_rewards:      number[]
+    double_with_video_ad: boolean
 }
 
 export interface Section {
@@ -2472,17 +2392,15 @@ export interface Section {
     starting_point:    number
     speed:             number
     level_chunks:      SectionLevelChunk[]
-    rewards:           number[]
+    rewards:           unknown[]
     background_layers: BackgroundLayer[]
 }
 
 export interface BackgroundLayer {
-    texture:   Texture
+    texture:   string
     speed:     number
     positionY: number
 }
-
-export type Texture = "runner_island/Assets/gr_path1_lvl1.png" | "runner_island/Assets/gr_path2_lvl1.png" | "runner_island/Assets/gr_path3_lvl1.png" | "runner_island/Assets/gr-paralax-lvl1-1.png" | "runner_island/Assets/gr-paralax-lvl1-2.png" | "runner_island/Assets/bg-lvl1.png" | "runner_island/Assets/gr_path1_lvl2.png" | "runner_island/Assets/gr_path2_lvl2.png" | "runner_island/Assets/gr_path3_lvl2.png" | "runner_island/Assets/gr-paralax-lvl2-1.png" | "runner_island/Assets/gr-paralax-lvl2-2.png" | "runner_island/Assets/bg-lvl2.png" | "runner_island/Assets/gr_path1_lvl3.png" | "runner_island/Assets/gr_path2_lvl3.png" | "runner_island/Assets/gr_path3_lvl3.png" | "runner_island/Assets/gr-paralax-lvl3-1.png" | "runner_island/Assets/gr-paralax-lvl3-2.png" | "runner_island/Assets/bg-lvl3.png"
 
 export interface SectionLevelChunk {
     id:     number
@@ -2903,7 +2821,7 @@ export interface HappyHour {
 export interface TowerIslandIsland {
     id:                                number
     analytics_id:                      string
-    tid_name:                          IslandTidName
+    tid_name:                          FluffyTidName
     start_ts:                          number
     end_ts:                            number
     initial_square_id:                 number
@@ -2933,7 +2851,7 @@ export interface TowerIslandIsland {
 
 export type TentacledSoundTag = "RUINED_TOWER"
 
-export type IslandTidName = "tid_ti_generic_name"
+export type FluffyTidName = "tid_ti_generic_name"
 
 export interface TowerIslandReward {
     id:               number
@@ -3079,8 +2997,8 @@ export interface MultiplierTime {
 }
 
 export interface TreeOfLifePowerupRaritySeed {
-    max_rarity_seeds_per_grade: number[]
     rarity:                     Rarity
+    max_rarity_seeds_per_grade: number[]
 }
 
 export interface Visual {
