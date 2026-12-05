@@ -1895,12 +1895,11 @@ export interface News {
     "2":    The2
     "3":    The3
     "4":    The4
-    "5":    The10
-    "6":    The6
-    "7":    The6
-    "8":    The10
-    "9":    The6
-    "10":   The10
+    "5":    The5
+    "6":    The5
+    "7":    The4
+    "8":    The5
+    "9":    The4
     canvas: Canva[]
 }
 
@@ -1942,7 +1941,7 @@ export interface The0_Slide {
     type:                       SlideType
 }
 
-export type FluffyContentLocalizedKey = "" | "tid_news_blackfriday_chests_boosts_desc" | "tid_news_thehollowwinter_desc"
+export type FluffyContentLocalizedKey = "" | "tid_news_thehollowwinter_desc" | "tid_news_blackfriday_chests_boosts_desc"
 
 export interface MultipleButton {
     animation:          AnimationNameEnum
@@ -1972,7 +1971,7 @@ export interface SizeClass {
     w: number
 }
 
-export type SpineAsset = "" | "pointer_animation_v2"
+export type SpineAsset = "pointer_animation_v2" | ""
 
 export type Style = "YellowLarge" | "BlueLarge" | "Transparent"
 
@@ -1998,7 +1997,9 @@ export interface The1_HudButton {
 }
 
 export interface The1_Slide {
+    content_localized_key:      string
     custom_title_localized_key: string
+    header_localized_key:       string
     image_url:                  string
     link:                       string
     link_button_key:            string
@@ -2006,45 +2007,10 @@ export interface The1_Slide {
     slide_type_2:               string
     timer?:                     string
     times_to_show?:             number
-    content_localized_key?:     string
-    header_localized_key?:      string
     link_item_id?:              number
 }
 
-export interface The10 {
-    active_platforms:      ValueClass
-    allow_island_tutorial: number
-    assets_name:           string
-    direct_to_shop:        number
-    end_ts:                string
-    filter_category:       null
-    id:                    number
-    label_text_tid:        null
-    label_title_tid:       null
-    min_level:             number
-    popup_type:            string
-    priority:              number | null
-    show_on_startup:       number
-    slides:                The0_Slide[]
-    start_ts:              string
-}
-
 export interface The2 {
-    active_platforms:      ValueClass
-    allow_island_tutorial: number
-    assets_name:           string
-    direct_to_shop:        number
-    end_ts:                string
-    hud_button:            The0_HudButton
-    id:                    number
-    min_level:             number
-    popup_type:            string
-    show_on_startup:       number
-    slides:                The1_Slide[]
-    start_ts:              string
-}
-
-export interface The3 {
     active_platforms:      ValueClass
     allow_island_tutorial: number
     assets_name:           string
@@ -2063,7 +2029,7 @@ export interface The3 {
     start_ts:              string
 }
 
-export interface The4 {
+export interface The3 {
     active_platforms:      ValueClass
     allow_island_tutorial: number
     assets_name:           string
@@ -2083,7 +2049,25 @@ export interface The4 {
     start_ts:              string
 }
 
-export interface The6 {
+export interface The4 {
+    active_platforms:      ValueClass
+    allow_island_tutorial: number
+    assets_name:           string
+    direct_to_shop:        number
+    end_ts:                string
+    filter_category:       null
+    id:                    number
+    label_text_tid:        null
+    label_title_tid:       null
+    min_level:             number
+    popup_type:            string
+    priority:              number | null
+    show_on_startup:       number
+    slides:                The0_Slide[]
+    start_ts:              string
+}
+
+export interface The5 {
     active_platforms:      ValueClass
     allow_island_tutorial: number
     assets_name:           string
@@ -2106,7 +2090,6 @@ export interface Canva {
     min_level?:       number
     slides:           CanvaSlide[]
     show_on_startup?: number
-    priority?:        string
 }
 
 export interface CanvaSlide {
@@ -2126,19 +2109,19 @@ export interface CanvaSlide {
 }
 
 export interface Content {
-    action?:     ContentAction
     height:      number
     rotation:    number
-    style?:      string
+    stroke?:     string
+    text_color?: string
     text_key:    string
+    text_size?:  number
+    timer?:      number
     type:        string
     width:       number
     x:           number
     y:           number
-    stroke?:     string
-    text_color?: string
-    text_size?:  number
-    timer?:      number
+    action?:     ContentAction
+    style?:      string
 }
 
 export interface ContentAction {
