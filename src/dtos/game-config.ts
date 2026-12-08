@@ -483,21 +483,18 @@ export interface Chests {
 }
 
 export interface Chest {
-    id:                number
-    type:              ChestType
-    rewards:           number[]
-    img_name:          string
-    chest_name_key:    string
-    type_name_key:     string
-    level_tiers:       number[]
-    description_key?:  string
-    default_reward:    number
-    pool_size:         number
-    gatcha_ids?:       number[]
-    instant?:          boolean | AnimatedCanvas | null
-    SP_comment?:       string
-    foreground_asset?: null
-    foreground_scale?: null
+    id:               number
+    type:             ChestType
+    rewards:          number[]
+    img_name:         string
+    chest_name_key:   string
+    type_name_key:    string
+    level_tiers:      number[]
+    description_key?: string
+    default_reward:   number
+    pool_size:        number
+    gatcha_ids?:      number[]
+    instant?:         boolean | AnimatedCanvas
 }
 
 export type AnimatedCanvas = "\u000d"
@@ -1350,7 +1347,7 @@ export type SizeEnum = "Default" | "FullscreenOverlay"
 
 export interface HelpViewSlide {
     header_localized_key?:          string
-    content_localized_key?:         PurpleContentLocalizedKey
+    content_localized_key?:         ContentLocalizedKey
     image_url?:                     string
     custom_title_localized_key?:    string
     slide_type:                     string
@@ -1361,9 +1358,9 @@ export interface HelpViewSlide {
     additional_info_img_url?:       string
 }
 
-export type AnimationNameEnum = "anim1" | ""
+export type AnimationNameEnum = "anim1"
 
-export type PurpleContentLocalizedKey = "" | "tid_piggy_bank_best_deal_message" | "tid_db_mastery_help_screen_1" | "tid_db_collections_help_screen_1" | "tid_db_collections_help_screen_2" | "tid_vip_tier_help_slide_1_content_{}" | "tid_vip_tier_help_slide_2_content_{}" | "tid_titans_help_slide_1_content_{}" | "tid_titans_help_slide_2_content_{}"
+export type ContentLocalizedKey = "" | "tid_piggy_bank_best_deal_message" | "tid_db_mastery_help_screen_1" | "tid_db_collections_help_screen_1" | "tid_db_collections_help_screen_2" | "tid_vip_tier_help_slide_1_content_{}" | "tid_vip_tier_help_slide_2_content_{}" | "tid_titans_help_slide_1_content_{}" | "tid_titans_help_slide_2_content_{}"
 
 export interface HeroicRaces {
     islands:        HeroicRacesIsland[]
@@ -1895,11 +1892,8 @@ export interface News {
     "2":    The2
     "3":    The3
     "4":    The4
-    "5":    The5
-    "6":    The5
-    "7":    The4
-    "8":    The5
-    "9":    The4
+    "5":    The4
+    "6":    The3
     canvas: Canva[]
 }
 
@@ -1931,7 +1925,7 @@ export interface The0_HudButton {
 }
 
 export interface The0_Slide {
-    content_localized_key?:     FluffyContentLocalizedKey
+    content_localized_key?:     string
     custom_title_localized_key: string
     forceClose?:                boolean
     header_localized_key:       string
@@ -1940,8 +1934,6 @@ export interface The0_Slide {
     times_to_show:              number
     type:                       SlideType
 }
-
-export type FluffyContentLocalizedKey = "" | "tid_news_thehollowwinter_desc" | "tid_news_blackfriday_chests_boosts_desc"
 
 export interface MultipleButton {
     animation:          AnimationNameEnum
@@ -1953,7 +1945,7 @@ export interface MultipleButton {
     normalizedPosition: NormalizedPosition
     size:               SizeClass
     style:              Style
-    linkItemId?:        number | string
+    linkItemId?:        number
     spineAsset?:        SpineAsset
 }
 
@@ -1971,7 +1963,7 @@ export interface SizeClass {
     w: number
 }
 
-export type SpineAsset = "pointer_animation_v2" | ""
+export type SpineAsset = "pointer_animation_v2"
 
 export type Style = "YellowLarge" | "BlueLarge" | "Transparent"
 
@@ -1997,17 +1989,14 @@ export interface The1_HudButton {
 }
 
 export interface The1_Slide {
-    content_localized_key:      string
     custom_title_localized_key: string
-    header_localized_key:       string
     image_url:                  string
     link:                       string
     link_button_key:            string
     slide_type:                 string
     slide_type_2:               string
-    timer?:                     string
-    times_to_show?:             number
-    link_item_id?:              number
+    timer:                      string
+    times_to_show:              number
 }
 
 export interface The2 {
@@ -2036,26 +2025,6 @@ export interface The3 {
     direct_to_shop:        number
     end_ts:                string
     filter_category:       null
-    hud_button:            The0_HudButton
-    id:                    number
-    label_text_tid:        null
-    label_title_tid:       null
-    min_level:             number
-    popup_frequency:       string
-    popup_type:            string
-    priority:              null
-    show_on_startup:       number
-    slides:                The1_Slide[]
-    start_ts:              string
-}
-
-export interface The4 {
-    active_platforms:      ValueClass
-    allow_island_tutorial: number
-    assets_name:           string
-    direct_to_shop:        number
-    end_ts:                string
-    filter_category:       null
     id:                    number
     label_text_tid:        null
     label_title_tid:       null
@@ -2067,7 +2036,7 @@ export interface The4 {
     start_ts:              string
 }
 
-export interface The5 {
+export interface The4 {
     active_platforms:      ValueClass
     allow_island_tutorial: number
     assets_name:           string
@@ -3030,8 +2999,8 @@ export interface Unlock {
 }
 
 export interface UnlockAvailability {
-    from:   number | string
-    to?:    number | string
+    from:   string
+    to?:    string
     dur?:   FluffyDur
     cycle?: Cycle
     until?: string
