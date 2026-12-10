@@ -1096,7 +1096,7 @@ export interface CostClass {
 
 export interface FogIslandIsland {
     id:                         number
-    analytics_id:               AnalyticsID
+    analytics_id:               string
     tid_name:                   Tid
     tutorial_id:                number
     tutorial_claimable_cell_id: number
@@ -1115,7 +1115,7 @@ export interface FogIslandIsland {
     building_position:          number[]
     zip_file:                   string
     sound_tag:                  PurpleSoundTag
-    canvas_assets_url:          AnalyticsID
+    canvas_assets_url:          Canvas
     background_plist:           BackgroundPlist
     foregrounds_plists:         unknown[]
     particles_position?:        number[]
@@ -1135,9 +1135,9 @@ export interface PurpleActivePlatforms {
     windows: number
 }
 
-export type AnalyticsID = "x" | "NOT_NEEDED" | "tid_fi_generic_name_325" | "tid_gi_generic_name_320"
-
 export type BackgroundPlist = "grid-background"
+
+export type Canvas = "x" | "NOT_NEEDED"
 
 export type PurpleSoundTag = "APOCALYPSE" | "PARTY_PLANNING"
 
@@ -1286,7 +1286,7 @@ export interface Episode {
     tid_title:                Tid
     mobile_begin_tutorial_id: number
     mobile_end_tutorial_id:   number
-    canvas_background:        AnalyticsID
+    canvas_background:        Canvas
     backgrounds:              BackgroundElement[]
     background_plist:         BackgroundPlist
     foregrounds:              unknown[]
@@ -1394,7 +1394,7 @@ export interface HeroicRacesIsland {
     dragon_building_position:           number[]
     dragon_building_scale:              number
     zip_file:                           string
-    canvas_assets_url:                  AnalyticsID
+    canvas_assets_url:                  Canvas
     island_title_tid:                   string
     sound_tag:                          string
     level_tiers:                        number[]
@@ -1892,8 +1892,9 @@ export interface News {
     "2":    The2
     "3":    The3
     "4":    The4
-    "5":    The4
-    "6":    The3
+    "5":    The5
+    "6":    The5
+    "7":    The4
     canvas: Canva[]
 }
 
@@ -1989,17 +1990,34 @@ export interface The1_HudButton {
 }
 
 export interface The1_Slide {
+    content_localized_key:      string
     custom_title_localized_key: string
+    header_localized_key:       string
     image_url:                  string
     link:                       string
     link_button_key:            string
     slide_type:                 string
     slide_type_2:               string
     timer:                      string
-    times_to_show:              number
+    times_to_show?:             number
 }
 
 export interface The2 {
+    active_platforms:      ValueClass
+    allow_island_tutorial: number
+    assets_name:           string
+    direct_to_shop:        number
+    end_ts:                string
+    hud_button:            The0_HudButton
+    id:                    number
+    min_level:             number
+    popup_type:            string
+    show_on_startup:       number
+    slides:                The1_Slide[]
+    start_ts:              string
+}
+
+export interface The3 {
     active_platforms:      ValueClass
     allow_island_tutorial: number
     assets_name:           string
@@ -2018,7 +2036,7 @@ export interface The2 {
     start_ts:              string
 }
 
-export interface The3 {
+export interface The4 {
     active_platforms:      ValueClass
     allow_island_tutorial: number
     assets_name:           string
@@ -2036,7 +2054,7 @@ export interface The3 {
     start_ts:              string
 }
 
-export interface The4 {
+export interface The5 {
     active_platforms:      ValueClass
     allow_island_tutorial: number
     assets_name:           string
@@ -2190,7 +2208,7 @@ export interface PuzzleIslandIsland {
     building_position:           number[]
     zip_file:                    string
     vfx_asset:                   string
-    canvas_url:                  AnalyticsID
+    canvas_url:                  Canvas
     help_id:                     number
     featured_dragons:            number[]
     featured_rewards:            number[]
@@ -2795,7 +2813,7 @@ export interface TowerIslandIsland {
     tower_size:                        number[]
     zip_file:                          string
     sound_tag:                         TentacledSoundTag
-    canvas_assets_url:                 AnalyticsID
+    canvas_assets_url:                 Canvas
     mobile_first_floor_position:       number[]
     mobile_floor_height:               number
     mobile_interior_wall_margin:       number
@@ -2955,8 +2973,8 @@ export interface MultiplierTime {
 }
 
 export interface TreeOfLifePowerupRaritySeed {
-    rarity:                     Rarity
     max_rarity_seeds_per_grade: number[]
+    rarity:                     Rarity
 }
 
 export interface Visual {
