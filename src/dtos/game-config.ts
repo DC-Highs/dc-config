@@ -1890,11 +1890,12 @@ export interface MazeIslandReward {
 export interface News {
     "0":    The0
     "1":    The1
-    "2":    The2
+    "2":    The0
     "3":    The3
-    "4":    The4
-    "5":    The4
-    "6":    The6
+    "4":    The3
+    "5":    The3
+    "6":    The3
+    "7":    The0
     canvas: Canva[]
 }
 
@@ -1905,13 +1906,13 @@ export interface The0 {
     direct_to_shop:        number
     end_ts:                string
     filter_category:       null
-    hud_button:            The0_HudButton
+    hud_button?:           The0_HudButton
     id:                    number
     label_text_tid:        null
     label_title_tid:       null
     min_level:             number
-    popup_frequency:       string
-    popup_is_critical:     boolean
+    popup_frequency?:      string
+    popup_is_critical?:    boolean
     popup_type:            string
     priority:              null
     show_on_startup:       number
@@ -1928,12 +1929,12 @@ export interface The0_HudButton {
 export interface The0_Slide {
     content_localized_key:      string
     custom_title_localized_key: string
-    forceClose?:                boolean
+    forceClose:                 boolean
     header_localized_key:       string
     image_url:                  string
     multiple_buttons:           MultipleButton[]
     times_to_show:              number
-    type:                       string
+    type:                       SlideType
 }
 
 export interface MultipleButton {
@@ -1941,18 +1942,16 @@ export interface MultipleButton {
     animationPlace:     AnimationPlace
     forceClose:         boolean
     glint:              boolean
-    key:                Key
+    key:                string
     link:               string
     normalizedPosition: NormalizedPosition
     size:               SizeClass
-    style:              Style
+    style:              string
     linkItemId?:        number
-    spineAsset?:        string
+    spineAsset?:        SpineAsset
 }
 
 export type AnimationPlace = "Foreground"
-
-export type Key = "tid_news_viptiers_button" | "tid_helpshift_faq_title" | ""
 
 export interface NormalizedPosition {
     x: number
@@ -1964,7 +1963,9 @@ export interface SizeClass {
     w: number
 }
 
-export type Style = "YellowLarge" | "BlueLarge" | "Transparent"
+export type SpineAsset = "pointer_animation_v2"
+
+export type SlideType = "FullImage"
 
 export interface The1 {
     active_platforms:      ValueClass
@@ -1994,28 +1995,8 @@ export interface The1_Slide {
     link_button_key:            string
     slide_type:                 string
     slide_type_2:               string
-    timer?:                     string
-    times_to_show?:             number
-    link_item_id?:              number
-}
-
-export interface The2 {
-    active_platforms:      ValueClass
-    allow_island_tutorial: number
-    assets_name:           string
-    direct_to_shop:        number
-    end_ts:                string
-    filter_category:       null
-    hud_button:            The0_HudButton
-    id:                    number
-    label_text_tid:        null
-    label_title_tid:       null
-    min_level:             number
-    popup_type:            string
-    priority:              null
-    show_on_startup:       number
-    slides:                The0_Slide[]
-    start_ts:              string
+    timer:                      string
+    times_to_show:              number
 }
 
 export interface The3 {
@@ -2024,48 +2005,10 @@ export interface The3 {
     assets_name:           string
     direct_to_shop:        number
     end_ts:                string
-    filter_category:       null
-    hud_button:            The0_HudButton
-    id:                    number
-    label_text_tid:        null
-    label_title_tid:       null
-    min_level:             number
-    popup_frequency:       string
-    popup_type:            string
-    priority:              null
-    show_on_startup:       number
-    slides:                The1_Slide[]
-    start_ts:              string
-}
-
-export interface The4 {
-    active_platforms:      ValueClass
-    allow_island_tutorial: number
-    assets_name:           string
-    direct_to_shop:        number
-    end_ts:                string
     id:                    number
     min_level:             number
     popup_frequency:       string
     popup_type:            string
-    show_on_startup:       number
-    slides:                The0_Slide[]
-    start_ts:              string
-}
-
-export interface The6 {
-    active_platforms:      ValueClass
-    allow_island_tutorial: number
-    assets_name:           string
-    direct_to_shop:        number
-    end_ts:                string
-    filter_category:       null
-    id:                    number
-    label_text_tid:        null
-    label_title_tid:       null
-    min_level:             number
-    popup_type:            string
-    priority:              number
     show_on_startup:       number
     slides:                The0_Slide[]
     start_ts:              string
@@ -2086,7 +2029,7 @@ export interface CanvaSlide {
     header_localized_key?:       string
     image_url?:                  string
     times_to_show?:              number
-    type?:                       string
+    type?:                       SlideType
     multiple_buttons?:           MultipleButton[]
     bg?:                         string
     content?:                    Content[]
