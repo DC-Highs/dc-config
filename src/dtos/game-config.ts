@@ -161,7 +161,7 @@ export type IapEliteDiscountUidIap = "elite_pass_promo_31_99" | "elite_pass_59_9
 
 export type IapEliteUid = "battle_pass_29_99" | "elite_upgrade_19_99" | "elite_pass_39_99" | "elite_pass_89_99" | "blackfriday_49_99" | "elite_pass_promo_31_99"
 
-export type IapEliteUpgradeUid = "battle_pass_19_99" | "battle_pass_39_99" | "elite_upgrade_29_99" | "special_ebp_upgrade_59_99" | "blackfriday_34_99" | "elite_pass_promo_23_99"
+export type IapEliteUpgradeUid = "battle_pass_19_99" | "battle_pass_39_99" | "elite_upgrade_29_99" | "special_ebp_upgrade_59_99" | "blackfriday_34_99" | "elite_pass_promo_23_99" | "standard_gem_bloom_399"
 
 export type IapUid = "mkt_offer_199" | "battle_pass_tier_9_99" | "battle_pass_29_99" | "blackfriday_14_99" | "ngu_bp_6_99" | "ngu_bp_7_99" | "ngu_bp_9_99"
 
@@ -899,6 +899,7 @@ export interface MatchReward {
     gacha_event_tickets?:         number
     d_token?:                     number
     i_token?:                     number
+    "rank_up_coin.heroic"?:       number
 }
 
 export interface DragonTournamentsReward {
@@ -939,6 +940,7 @@ export interface IndigoReward {
     gacha_event_tickets?:         number
     i_token?:                     number
     d_token?:                     number
+    "rank_up_coin.heroic"?:       number
 }
 
 export interface Tournament {
@@ -1266,7 +1268,7 @@ export interface Encounter {
     fight_background_id:     FightBackgroundID
 }
 
-export type FightBackgroundID = "bg_battle_background_gi_treasurehunt" | "bg_battle_background_mr_110_mythical_imperviousdiamond" | "bg_battle_background_hr_halloween26" | "bg_battle_background_hr_hollow_winter" | "bg_battle_background_mr_111_mythical_pterasoul" | "bg_battle_background_mi_mystery_in_paradise" | "bg_battle_background_mi_dragonmysteries" | "bg_battle_background_mi_fall_from_grace" | "bg_battle_background_mi_norsegods" | "bg_battle_background_mi_halloween25" | "bg_battle_background_mi_christmas"
+export type FightBackgroundID = "bg_battle_background_gi_treasurehunt" | "bg_battle_background_mr_110_mythical_imperviousdiamond" | "bg_battle_background_hr_halloween26" | "bg_battle_background_hr_hollow_winter" | "bg_battle_background_mr_111_mythical_pterasoul" | "bg_battle_background_hr_firstlight_race" | "bg_battle_background_mi_mystery_in_paradise" | "bg_battle_background_mi_dragonmysteries" | "bg_battle_background_mi_fall_from_grace" | "bg_battle_background_mi_norsegods" | "bg_battle_background_mi_halloween25" | "bg_battle_background_mi_christmas" | "bg_battle_background_mi_vault_first_flame"
 
 export interface EnemyElement {
     id:                 number
@@ -1450,11 +1452,11 @@ export interface LapRewardReward {
     "rank_up_coin.mythical"?:     number
     "pet_food_pack.m"?:           number
     chest?:                       number
+    "permanent_gacha.legendary"?: number
     b?:                           number[]
     "album_pack_aces.1"?:         number
     "album_pack.l"?:              number
     "album_pack_aces.2"?:         number
-    "permanent_gacha.legendary"?: number
     "album_pack.xl"?:             number
     "permanent_gacha.mythical"?:  number
     "album_pack_aces.3"?:         number
@@ -1719,7 +1721,7 @@ export interface Challenge {
     availability:     IapDiscountUidAvailability[]
     goals:            number[]
     title_tid:        string
-    hud_icon_tid:     HudIconTid
+    hud_icon_tid:     string
     background:       ChallengeBackground
     weight:           number
     displayed_reward: number
@@ -1731,8 +1733,6 @@ export interface Challenge {
 }
 
 export type ChallengeBackground = "bg-lo-challenges-test"
-
-export type HudIconTid = "tid_LO_challenges_reefcoraldragon_icon" | "tid_LO_challenges_icon_journeynorth" | "tid_LO_challenges_title_DTVcoins" | "tid_LO_challenges_title_apexofdaycollection" | "tid_LO_challenges_title_apexofduskcollection"
 
 export interface LiveopsChallengesCollectible {
     id:               number
@@ -1866,6 +1866,7 @@ export interface NodeReward {
     "album_pack.xl"?:             number
     "permanent_gacha.heroic"?:    number
     "album_pack.wintertide"?:     number
+    gacha_event_tickets?:         number
 }
 
 export interface Path {
@@ -1892,9 +1893,12 @@ export interface News {
     "1":    The1
     "2":    The2
     "3":    The3
-    "4":    The3
-    "5":    The3
-    "6":    The6
+    "4":    The4
+    "5":    The5
+    "6":    The5
+    "7":    The5
+    "8":    The5
+    "9":    The9
     canvas: Canva[]
 }
 
@@ -1926,14 +1930,14 @@ export interface The0_HudButton {
 }
 
 export interface The0_Slide {
-    content_localized_key?:     string
+    content_localized_key:      string
     custom_title_localized_key: string
     forceClose?:                boolean
     header_localized_key:       string
     image_url:                  string
     multiple_buttons:           MultipleButton[]
     times_to_show:              number
-    type:                       SlideType
+    type:                       string
 }
 
 export interface MultipleButton {
@@ -1966,14 +1970,13 @@ export type SpineAsset = "pointer_animation_v2" | ""
 
 export type Style = "YellowLarge" | "BlueLarge" | "Transparent"
 
-export type SlideType = "FullImage"
-
 export interface The1 {
     active_platforms:      ValueClass
     allow_island_tutorial: number
     assets_name:           string
+    direct_to_shop:        number
     end_ts:                string
-    hud_button:            The1_HudButton
+    hud_button:            The0_HudButton
     id:                    number
     min_level:             number
     popup_type:            string
@@ -1982,25 +1985,40 @@ export interface The1 {
     start_ts:              string
 }
 
-export interface The1_HudButton {
-    file:  string
-    title: string
-}
-
 export interface The1_Slide {
-    content_localized_key:      string
+    content_localized_key?:     string
     custom_title_localized_key: string
-    header_localized_key:       string
+    header_localized_key?:      string
     image_url:                  string
     link:                       string
     link_button_key:            string
     slide_type:                 string
     slide_type_2:               string
-    timer:                      string
-    times_to_show:              number
+    timer?:                     string
+    times_to_show?:             number
+    link_item_id?:              number
 }
 
 export interface The2 {
+    active_platforms:      ValueClass
+    allow_island_tutorial: number
+    assets_name:           string
+    end_ts:                string
+    hud_button:            The2_HudButton
+    id:                    number
+    min_level:             number
+    popup_type:            string
+    show_on_startup:       number
+    slides:                The1_Slide[]
+    start_ts:              string
+}
+
+export interface The2_HudButton {
+    file:  string
+    title: string
+}
+
+export interface The3 {
     active_platforms:      ValueClass
     allow_island_tutorial: number
     assets_name:           string
@@ -2019,7 +2037,27 @@ export interface The2 {
     start_ts:              string
 }
 
-export interface The3 {
+export interface The4 {
+    active_platforms:      ValueClass
+    allow_island_tutorial: number
+    assets_name:           string
+    direct_to_shop:        number
+    end_ts:                string
+    filter_category:       null
+    hud_button:            The0_HudButton
+    id:                    number
+    label_text_tid:        null
+    label_title_tid:       null
+    min_level:             number
+    popup_frequency:       string
+    popup_type:            string
+    priority:              null
+    show_on_startup:       number
+    slides:                The1_Slide[]
+    start_ts:              string
+}
+
+export interface The5 {
     active_platforms:      ValueClass
     allow_island_tutorial: number
     assets_name:           string
@@ -2034,8 +2072,8 @@ export interface The3 {
     start_ts:              string
 }
 
-export interface The6 {
-    active_platforms:      The6_ActivePlatforms
+export interface The9 {
+    active_platforms:      The9_ActivePlatforms
     allow_island_tutorial: number
     assets_name:           string
     direct_to_shop:        number
@@ -2046,33 +2084,64 @@ export interface The6 {
     popup_is_critical:     boolean
     popup_type:            string
     show_on_startup:       number
-    slides:                The6_Slide[]
+    slides:                The9_Slide[]
     start_ts:              string
 }
 
-export interface The6_ActivePlatforms {
+export interface The9_ActivePlatforms {
     android: number[]
     ios:     number[]
 }
 
-export interface The6_Slide {
+export interface The9_Slide {
     content_localized_key:      string
     custom_title_localized_key: string
     header_localized_key:       string
     image_url:                  string
     multiple_buttons:           MultipleButton[]
     times_to_show:              number
-    type:                       SlideType
+    type:                       string
 }
 
 export interface Canva {
     id:              number
     assets_name:     string
-    start_ts:        number
-    end_ts:          number
+    start_ts:        number | string
+    end_ts:          number | string
     min_level:       number
-    slides:          The0_Slide[]
+    slides:          CanvaSlide[]
     show_on_startup: number
+    priority?:       string
+}
+
+export interface CanvaSlide {
+    custom_title_localized_key?: string
+    header_localized_key?:       string
+    image_url?:                  string
+    times_to_show?:              number
+    type?:                       string
+    multiple_buttons?:           MultipleButton[]
+    bg?:                         string
+    content?:                    Content[]
+    edit_mode?:                  number
+    id?:                         number
+    title_key?:                  string
+    viral_icon_key?:             string
+    viral_icon_timer?:           string
+}
+
+export interface Content {
+    height:     number
+    rotation:   number
+    stroke:     string
+    text_color: string
+    text_key:   string
+    text_size:  number
+    timer:      number
+    type:       string
+    width:      number
+    x:          number
+    y:          number
 }
 
 export interface Perks {
