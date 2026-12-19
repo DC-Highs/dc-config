@@ -1894,11 +1894,10 @@ export interface News {
     "2":    The2
     "3":    The3
     "4":    The4
-    "5":    The5
-    "6":    The5
-    "7":    The5
-    "8":    The5
-    "9":    The9
+    "5":    The4
+    "6":    The4
+    "7":    The4
+    "8":    The8
     canvas: Canva[]
 }
 
@@ -1930,14 +1929,14 @@ export interface The0_HudButton {
 }
 
 export interface The0_Slide {
-    content_localized_key:      string
+    content_localized_key?:     string
     custom_title_localized_key: string
     forceClose?:                boolean
     header_localized_key:       string
     image_url:                  string
     multiple_buttons:           MultipleButton[]
     times_to_show:              number
-    type:                       string
+    type:                       SlideType
 }
 
 export interface MultipleButton {
@@ -1970,13 +1969,14 @@ export type SpineAsset = "pointer_animation_v2" | ""
 
 export type Style = "YellowLarge" | "BlueLarge" | "Transparent"
 
+export type SlideType = "FullImage"
+
 export interface The1 {
     active_platforms:      ValueClass
     allow_island_tutorial: number
     assets_name:           string
-    direct_to_shop:        number
     end_ts:                string
-    hud_button:            The0_HudButton
+    hud_button:            The1_HudButton
     id:                    number
     min_level:             number
     popup_type:            string
@@ -1985,10 +1985,15 @@ export interface The1 {
     start_ts:              string
 }
 
+export interface The1_HudButton {
+    file:  string
+    title: string
+}
+
 export interface The1_Slide {
-    content_localized_key?:     string
+    content_localized_key:      string
     custom_title_localized_key: string
-    header_localized_key?:      string
+    header_localized_key:       string
     image_url:                  string
     link:                       string
     link_button_key:            string
@@ -2003,19 +2008,19 @@ export interface The2 {
     active_platforms:      ValueClass
     allow_island_tutorial: number
     assets_name:           string
+    direct_to_shop:        number
     end_ts:                string
-    hud_button:            The2_HudButton
+    filter_category:       null
+    hud_button:            The0_HudButton
     id:                    number
+    label_text_tid:        null
+    label_title_tid:       null
     min_level:             number
     popup_type:            string
+    priority:              null
     show_on_startup:       number
-    slides:                The1_Slide[]
+    slides:                The0_Slide[]
     start_ts:              string
-}
-
-export interface The2_HudButton {
-    file:  string
-    title: string
 }
 
 export interface The3 {
@@ -2030,10 +2035,11 @@ export interface The3 {
     label_text_tid:        null
     label_title_tid:       null
     min_level:             number
+    popup_frequency:       string
     popup_type:            string
     priority:              null
     show_on_startup:       number
-    slides:                The0_Slide[]
+    slides:                The1_Slide[]
     start_ts:              string
 }
 
@@ -2043,26 +2049,6 @@ export interface The4 {
     assets_name:           string
     direct_to_shop:        number
     end_ts:                string
-    filter_category:       null
-    hud_button:            The0_HudButton
-    id:                    number
-    label_text_tid:        null
-    label_title_tid:       null
-    min_level:             number
-    popup_frequency:       string
-    popup_type:            string
-    priority:              null
-    show_on_startup:       number
-    slides:                The1_Slide[]
-    start_ts:              string
-}
-
-export interface The5 {
-    active_platforms:      ValueClass
-    allow_island_tutorial: number
-    assets_name:           string
-    direct_to_shop:        number
-    end_ts:                string
     id:                    number
     min_level:             number
     popup_frequency:       string
@@ -2072,8 +2058,8 @@ export interface The5 {
     start_ts:              string
 }
 
-export interface The9 {
-    active_platforms:      The9_ActivePlatforms
+export interface The8 {
+    active_platforms:      The8_ActivePlatforms
     allow_island_tutorial: number
     assets_name:           string
     direct_to_shop:        number
@@ -2084,64 +2070,33 @@ export interface The9 {
     popup_is_critical:     boolean
     popup_type:            string
     show_on_startup:       number
-    slides:                The9_Slide[]
+    slides:                The8_Slide[]
     start_ts:              string
 }
 
-export interface The9_ActivePlatforms {
+export interface The8_ActivePlatforms {
     android: number[]
     ios:     number[]
 }
 
-export interface The9_Slide {
+export interface The8_Slide {
     content_localized_key:      string
     custom_title_localized_key: string
     header_localized_key:       string
     image_url:                  string
     multiple_buttons:           MultipleButton[]
     times_to_show:              number
-    type:                       string
+    type:                       SlideType
 }
 
 export interface Canva {
     id:              number
     assets_name:     string
-    start_ts:        number | string
-    end_ts:          number | string
+    start_ts:        number
+    end_ts:          number
     min_level:       number
-    slides:          CanvaSlide[]
+    slides:          The0_Slide[]
     show_on_startup: number
-    priority?:       string
-}
-
-export interface CanvaSlide {
-    custom_title_localized_key?: string
-    header_localized_key?:       string
-    image_url?:                  string
-    times_to_show?:              number
-    type?:                       string
-    multiple_buttons?:           MultipleButton[]
-    bg?:                         string
-    content?:                    Content[]
-    edit_mode?:                  number
-    id?:                         number
-    title_key?:                  string
-    viral_icon_key?:             string
-    viral_icon_timer?:           string
-}
-
-export interface Content {
-    height:     number
-    rotation:   number
-    stroke:     string
-    text_color: string
-    text_key:   string
-    text_size:  number
-    timer:      number
-    type:       string
-    width:      number
-    x:          number
-    y:          number
 }
 
 export interface Perks {
