@@ -1893,11 +1893,10 @@ export interface News {
     "1":    The1
     "2":    The2
     "3":    The3
-    "4":    The4
-    "5":    The4
-    "6":    The4
-    "7":    The4
-    "8":    The8
+    "4":    The3
+    "5":    The3
+    "6":    The3
+    "7":    The7
     canvas: Canva[]
 }
 
@@ -1908,7 +1907,6 @@ export interface The0 {
     direct_to_shop:        number
     end_ts:                string
     filter_category:       null
-    hud_button:            The0_HudButton
     id:                    number
     label_text_tid:        null
     label_title_tid:       null
@@ -1920,12 +1918,6 @@ export interface The0 {
     show_on_startup:       number
     slides:                The0_Slide[]
     start_ts:              string
-}
-
-export interface The0_HudButton {
-    file:            string
-    title:           string
-    viral_icon_tier: number
 }
 
 export interface The0_Slide {
@@ -1991,17 +1983,14 @@ export interface The1_HudButton {
 }
 
 export interface The1_Slide {
-    content_localized_key:      string
     custom_title_localized_key: string
-    header_localized_key:       string
     image_url:                  string
     link:                       string
     link_button_key:            string
     slide_type:                 string
     slide_type_2:               string
-    timer?:                     string
-    times_to_show?:             number
-    link_item_id?:              number
+    timer:                      string
+    times_to_show:              number
 }
 
 export interface The2 {
@@ -2011,7 +2000,7 @@ export interface The2 {
     direct_to_shop:        number
     end_ts:                string
     filter_category:       null
-    hud_button:            The0_HudButton
+    hud_button:            The2_HudButton
     id:                    number
     label_text_tid:        null
     label_title_tid:       null
@@ -2021,6 +2010,12 @@ export interface The2 {
     show_on_startup:       number
     slides:                The0_Slide[]
     start_ts:              string
+}
+
+export interface The2_HudButton {
+    file:            string
+    title:           string
+    viral_icon_tier: number
 }
 
 export interface The3 {
@@ -2029,26 +2024,6 @@ export interface The3 {
     assets_name:           string
     direct_to_shop:        number
     end_ts:                string
-    filter_category:       null
-    hud_button:            The0_HudButton
-    id:                    number
-    label_text_tid:        null
-    label_title_tid:       null
-    min_level:             number
-    popup_frequency:       string
-    popup_type:            string
-    priority:              null
-    show_on_startup:       number
-    slides:                The1_Slide[]
-    start_ts:              string
-}
-
-export interface The4 {
-    active_platforms:      ValueClass
-    allow_island_tutorial: number
-    assets_name:           string
-    direct_to_shop:        number
-    end_ts:                string
     id:                    number
     min_level:             number
     popup_frequency:       string
@@ -2058,8 +2033,8 @@ export interface The4 {
     start_ts:              string
 }
 
-export interface The8 {
-    active_platforms:      The8_ActivePlatforms
+export interface The7 {
+    active_platforms:      The7_ActivePlatforms
     allow_island_tutorial: number
     assets_name:           string
     direct_to_shop:        number
@@ -2070,16 +2045,16 @@ export interface The8 {
     popup_is_critical:     boolean
     popup_type:            string
     show_on_startup:       number
-    slides:                The8_Slide[]
+    slides:                The7_Slide[]
     start_ts:              string
 }
 
-export interface The8_ActivePlatforms {
+export interface The7_ActivePlatforms {
     android: number[]
     ios:     number[]
 }
 
-export interface The8_Slide {
+export interface The7_Slide {
     content_localized_key:      string
     custom_title_localized_key: string
     header_localized_key:       string
