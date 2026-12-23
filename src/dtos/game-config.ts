@@ -1892,9 +1892,9 @@ export interface News {
     "0":    The0
     "1":    The1
     "2":    The2
-    "3":    The2
-    "4":    The2
-    "5":    The2
+    "3":    The3
+    "4":    The3
+    "5":    The3
     "6":    The6
     canvas: Canva[]
 }
@@ -1927,7 +1927,7 @@ export interface The0_Slide {
     image_url:                  string
     multiple_buttons:           MultipleButton[]
     times_to_show:              number
-    type:                       SlideType
+    type:                       string
 }
 
 export interface MultipleButton {
@@ -1960,9 +1960,40 @@ export type SpineAsset = "pointer_animation_v2" | ""
 
 export type Style = "YellowLarge" | "BlueLarge" | "Transparent"
 
-export type SlideType = "FullImage"
-
 export interface The1 {
+    active_platforms:      ValueClass
+    allow_island_tutorial: number
+    assets_name:           string
+    direct_to_shop:        number
+    end_ts:                string
+    hud_button:            HudButton
+    id:                    number
+    min_level:             number
+    popup_type:            string
+    show_on_startup:       number
+    slides:                The1_Slide[]
+    start_ts:              string
+}
+
+export interface HudButton {
+    file:            string
+    title:           string
+    viral_icon_tier: number
+}
+
+export interface The1_Slide {
+    content_localized_key:      string
+    custom_title_localized_key: string
+    header_localized_key:       string
+    image_url:                  string
+    link:                       string
+    link_button_key:            string
+    slide_type:                 string
+    slide_type_2:               string
+    timer:                      string
+}
+
+export interface The2 {
     active_platforms:      ValueClass
     allow_island_tutorial: number
     assets_name:           string
@@ -1981,13 +2012,7 @@ export interface The1 {
     start_ts:              string
 }
 
-export interface HudButton {
-    file:            string
-    title:           string
-    viral_icon_tier: number
-}
-
-export interface The2 {
+export interface The3 {
     active_platforms:      ValueClass
     allow_island_tutorial: number
     assets_name:           string
@@ -2030,7 +2055,7 @@ export interface The6_Slide {
     image_url:                  string
     multiple_buttons:           MultipleButton[]
     times_to_show:              number
-    type:                       SlideType
+    type:                       string
 }
 
 export interface Canva {
@@ -2937,8 +2962,8 @@ export interface MultiplierTime {
 }
 
 export interface TreeOfLifePowerupRaritySeed {
-    rarity:                     Rarity
     max_rarity_seeds_per_grade: number[]
+    rarity:                     Rarity
 }
 
 export interface Visual {
